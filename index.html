@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 海洋素養國際研討會 | Ocean Literacy International Conference</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --deep-ocean: #0a1628;
+            --navy: #0d2847;
+            --ocean-blue: #1565c0;
+            --bright-blue: #1e88e5;
+            --sky-blue: #42a5f5;
+            --light-blue: #90caf9;
+            --pale-blue: #e3f2fd;
+            --foam: #e0f7fa;
+            --teal: #00838f;
+            --coral: #ff7043;
+            --sand: #fff8e1;
+            --white: #ffffff;
+            --text-dark: #1a2332;
+            --text-mid: #4a5568;
+            --text-light: #718096;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Noto Sans TC', 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(10, 22, 40, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(66, 165, 245, 0.15);
+            transition: all 0.3s ease;
+        }
+        nav.scrolled { background: rgba(10, 22, 40, 0.98); box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 2rem; height: 70px;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 1.1rem; font-weight: 700; color: var(--white);
+            text-decoration: none;
+        }
+        .nav-logo svg { width: 36px; height: 36px; }
+        .nav-links { display: flex; gap: 8px; align-items: center; }
+        .nav-links a {
+            color: rgba(255,255,255,0.8); text-decoration: none;
+            padding: 8px 16px; border-radius: 8px; font-size: 0.9rem;
+            font-weight: 500; transition: all 0.3s;
+        }
+        .nav-links a:hover { color: var(--white); background: rgba(66,165,245,0.15); }
+        .nav-links a.active { color: var(--sky-blue); }
+        .lang-switch {
+            background: rgba(66,165,245,0.15); border: 1px solid rgba(66,165,245,0.3);
+            color: var(--sky-blue); padding: 6px 14px; border-radius: 20px;
+            cursor: pointer; font-size: 0.85rem; font-weight: 600;
+            transition: all 0.3s;
+        }
+        .lang-switch:hover { background: rgba(66,165,245,0.3); }
+        .mobile-toggle { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative; min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(170deg, var(--deep-ocean) 0%, var(--navy) 40%, #0d3b6e 70%, #0a5276 100%);
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0; overflow: hidden;
+        }
+        .wave {
+            position: absolute; width: 200%; height: 200px;
+            opacity: 0.06; bottom: 0;
+        }
+        .wave-1 {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%2342a5f5' d='M0,160L48,170.7C96,181,192,203,288,192C384,181,480,139,576,138.7C672,139,768,181,864,186.7C960,192,1056,160,1152,149.3C1248,139,1344,149,1392,154.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'/%3E%3C/svg%3E") repeat-x;
+            background-size: 1440px 320px;
+            animation: waveMove 12s linear infinite;
+            bottom: -40px;
+        }
+        .wave-2 {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%231e88e5' d='M0,224L48,213.3C96,203,192,181,288,186.7C384,192,480,224,576,218.7C672,213,768,171,864,165.3C960,160,1056,192,1152,197.3C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'/%3E%3C/svg%3E") repeat-x;
+            background-size: 1440px 320px;
+            animation: waveMove 18s linear infinite reverse;
+            bottom: -60px;
+        }
+        @keyframes waveMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .bubbles { position: absolute; inset: 0; }
+        .bubble {
+            position: absolute; border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(66,165,245,0.2), rgba(66,165,245,0.05));
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-100px) scale(1); opacity: 0; }
+        }
+
+        .hero-content {
+            position: relative; z-index: 2; text-align: center;
+            padding: 2rem; max-width: 900px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(66,165,245,0.2), rgba(0,131,143,0.2));
+            border: 1px solid rgba(66,165,245,0.3);
+            color: var(--light-blue); padding: 8px 24px;
+            border-radius: 30px; font-size: 0.9rem; font-weight: 500;
+            margin-bottom: 1.5rem; letter-spacing: 1px;
+        }
+        .hero-title {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 900; color: var(--white);
+            line-height: 1.3; margin-bottom: 0.5rem;
+            text-shadow: 0 2px 40px rgba(0,0,0,0.3);
+        }
+        .hero-title-en {
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            font-weight: 300; color: var(--light-blue);
+            margin-bottom: 1.5rem; letter-spacing: 2px;
+        }
+        .hero-info {
+            display: flex; gap: 2rem; justify-content: center;
+            flex-wrap: wrap; margin-bottom: 2rem;
+        }
+        .hero-info-item {
+            display: flex; align-items: center; gap: 8px;
+            color: rgba(255,255,255,0.85); font-size: 1rem;
+        }
+        .hero-info-item svg { width: 20px; height: 20px; color: var(--sky-blue); }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--coral), #e64a19);
+            color: white; padding: 14px 36px; border-radius: 12px;
+            text-decoration: none; font-weight: 700; font-size: 1.05rem;
+            border: none; cursor: pointer; transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(255,112,67,0.4);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(255,112,67,0.5); }
+        .btn-secondary {
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3);
+            color: white; padding: 14px 36px; border-radius: 12px;
+            text-decoration: none; font-weight: 600; font-size: 1.05rem;
+            cursor: pointer; transition: all 0.3s; backdrop-filter: blur(10px);
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+
+        .scroll-hint {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            color: rgba(255,255,255,0.5); animation: bounce 2s infinite;
+        }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 100px 2rem; }
+        .section-container { max-width: 1100px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-tag {
+            display: inline-block; color: var(--ocean-blue); font-weight: 600;
+            font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 800; color: var(--text-dark); margin-bottom: 0.3rem;
+        }
+        .section-title-en {
+            font-size: 1rem; color: var(--text-light); font-weight: 400;
+            letter-spacing: 1px;
+        }
+        .section-divider {
+            width: 60px; height: 4px; border-radius: 2px;
+            background: linear-gradient(90deg, var(--ocean-blue), var(--teal));
+            margin: 1rem auto 0;
+        }
+
+        /* ===== ABOUT ===== */
+        .about { background: var(--white); }
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+        }
+        .about-text p { color: var(--text-mid); margin-bottom: 1rem; font-size: 1.05rem; }
+        .about-stats {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;
+        }
+        .stat-card {
+            background: var(--pale-blue); border-radius: 16px; padding: 1.5rem; text-align: center;
+        }
+        .stat-number { font-size: 2.2rem; font-weight: 800; color: var(--ocean-blue); }
+        .stat-label { font-size: 0.85rem; color: var(--text-mid); margin-top: 4px; }
+        .about-visual {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+        }
+        .about-card {
+            background: linear-gradient(135deg, var(--navy), var(--ocean-blue));
+            border-radius: 20px; padding: 2rem; color: white;
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; gap: 1rem;
+        }
+        .about-card:nth-child(2) { transform: translateY(1.5rem); }
+        .about-card:nth-child(3) { transform: translateY(-1.5rem); }
+        .about-card:nth-child(4) { background: linear-gradient(135deg, var(--teal), #00695c); }
+        .about-card svg { width: 48px; height: 48px; opacity: 0.9; }
+        .about-card h4 { font-size: 1rem; font-weight: 600; }
+        .about-card p { font-size: 0.85rem; opacity: 0.85; line-height: 1.5; }
+
+        /* ===== SPEAKERS ===== */
+        .speakers { background: var(--pale-blue); }
+        .speakers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2rem; }
+        .speaker-card {
+            background: white; border-radius: 20px; padding: 2rem; text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: all 0.3s;
+        }
+        .speaker-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+        .speaker-avatar {
+            width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 1rem;
+            background: linear-gradient(135deg, var(--ocean-blue), var(--teal));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; color: white; font-weight: 700;
+        }
+        .speaker-name { font-size: 1.1rem; font-weight: 700; color: var(--text-dark); }
+        .speaker-name-en { font-size: 0.8rem; color: var(--text-light); margin-bottom: 0.5rem; }
+        .speaker-role { font-size: 0.85rem; color: var(--ocean-blue); font-weight: 500; margin-bottom: 0.3rem; }
+        .speaker-org { font-size: 0.8rem; color: var(--text-mid); }
+
+        /* ===== AGENDA ===== */
+        .agenda { background: var(--white); }
+        .agenda-tabs {
+            display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap;
+        }
+        .agenda-tab {
+            padding: 12px 28px; border-radius: 12px; border: 2px solid var(--ocean-blue);
+            background: transparent; color: var(--ocean-blue); font-weight: 600;
+            font-size: 0.95rem; cursor: pointer; transition: all 0.3s;
+        }
+        .agenda-tab.active, .agenda-tab:hover {
+            background: var(--ocean-blue); color: white;
+        }
+        .agenda-day { display: none; }
+        .agenda-day.active { display: block; }
+        .agenda-item {
+            display: grid; grid-template-columns: 140px 1fr; gap: 2rem;
+            padding: 1.5rem 0; border-bottom: 1px solid #eee;
+            align-items: start;
+        }
+        .agenda-time {
+            font-size: 0.95rem; font-weight: 700; color: var(--ocean-blue);
+            background: var(--pale-blue); padding: 8px 16px; border-radius: 10px;
+            text-align: center; white-space: nowrap;
+        }
+        .agenda-detail h4 { font-size: 1.05rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+        .agenda-detail .en { font-size: 0.85rem; color: var(--text-light); margin-bottom: 6px; }
+        .agenda-detail .speaker-tag {
+            display: inline-block; background: var(--foam); color: var(--teal);
+            padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 500;
+        }
+        .agenda-break {
+            background: linear-gradient(90deg, var(--sand), transparent);
+            border-radius: 12px; padding: 1rem 1.5rem;
+            margin: 0.5rem 0; color: var(--text-mid); font-weight: 500;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        /* ===== REGISTRATION ===== */
+        .registration {
+            background: linear-gradient(170deg, var(--deep-ocean), var(--navy));
+            color: white;
+        }
+        .registration .section-tag { color: var(--sky-blue); }
+        .registration .section-title { color: white; }
+        .registration .section-title-en { color: var(--light-blue); }
+        .reg-wrapper {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+        }
+        .reg-info h3 { font-size: 1.4rem; margin-bottom: 1rem; }
+        .reg-info p { color: rgba(255,255,255,0.75); margin-bottom: 1.5rem; line-height: 1.8; }
+        .reg-features { list-style: none; }
+        .reg-features li {
+            display: flex; align-items: center; gap: 12px;
+            padding: 10px 0; color: rgba(255,255,255,0.85); font-size: 0.95rem;
+        }
+        .reg-features li svg { width: 20px; height: 20px; color: var(--coral); flex-shrink: 0; }
+        .reg-form-card {
+            background: rgba(255,255,255,0.06); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 24px;
+            padding: 2.5rem;
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label {
+            display: block; font-size: 0.9rem; font-weight: 500;
+            margin-bottom: 6px; color: rgba(255,255,255,0.9);
+        }
+        .form-group label span { font-size: 0.8rem; color: var(--light-blue); font-weight: 400; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 12px 16px; border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.08); color: white;
+            font-size: 0.95rem; font-family: inherit; transition: all 0.3s;
+        }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.35); }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--sky-blue);
+            background: rgba(255,255,255,0.12);
+            box-shadow: 0 0 0 3px rgba(66,165,245,0.15);
+        }
+        .form-group select option { background: var(--navy); color: white; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-checkbox {
+            display: flex; align-items: flex-start; gap: 10px;
+            margin-top: 1rem; margin-bottom: 1.5rem;
+        }
+        .form-checkbox input[type="checkbox"] {
+            width: 18px; height: 18px; margin-top: 3px; accent-color: var(--sky-blue);
+        }
+        .form-checkbox label { font-size: 0.85rem; color: rgba(255,255,255,0.7); cursor: pointer; }
+        .btn-submit {
+            width: 100%; padding: 14px; border: none; border-radius: 12px;
+            background: linear-gradient(135deg, var(--coral), #e64a19);
+            color: white; font-size: 1.05rem; font-weight: 700;
+            cursor: pointer; transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(255,112,67,0.3);
+        }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(255,112,67,0.45); }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        /* ===== SUCCESS MODAL ===== */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; z-index: 2000;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+            align-items: center; justify-content: center;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal {
+            background: white; border-radius: 24px; padding: 3rem;
+            max-width: 450px; width: 90%; text-align: center;
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal svg { width: 64px; height: 64px; color: #4caf50; margin-bottom: 1rem; }
+        .modal h3 { font-size: 1.4rem; color: var(--text-dark); margin-bottom: 0.5rem; }
+        .modal p { color: var(--text-mid); margin-bottom: 1.5rem; }
+        .modal button {
+            background: var(--ocean-blue); color: white; border: none;
+            padding: 12px 32px; border-radius: 12px; font-size: 1rem;
+            font-weight: 600; cursor: pointer; transition: all 0.3s;
+        }
+        .modal button:hover { background: var(--bright-blue); }
+
+        /* ===== VENUE ===== */
+        .venue { background: var(--pale-blue); }
+        .venue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .venue-map {
+            background: linear-gradient(135deg, var(--navy), var(--ocean-blue));
+            border-radius: 20px; height: 350px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.2rem; position: relative; overflow: hidden;
+        }
+        .venue-map::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10 C25 10 10 30 10 50 C10 75 30 90 50 90 C70 90 90 75 90 50 C90 30 75 10 50 10Z' fill='none' stroke='rgba(255,255,255,0.08)' stroke-width='0.5'/%3E%3C/svg%3E") center/cover;
+        }
+        .venue-map-content { position: relative; z-index: 1; text-align: center; }
+        .venue-map-content svg { width: 48px; height: 48px; margin-bottom: 1rem; opacity: 0.8; }
+        .venue-info h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-dark); }
+        .venue-detail {
+            display: flex; align-items: flex-start; gap: 12px;
+            padding: 12px 0; color: var(--text-mid);
+        }
+        .venue-detail svg { width: 20px; height: 20px; color: var(--ocean-blue); flex-shrink: 0; margin-top: 2px; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--deep-ocean); color: rgba(255,255,255,0.6);
+            padding: 3rem 2rem 2rem; text-align: center;
+        }
+        .footer-content { max-width: 800px; margin: 0 auto; }
+        .footer-logo { font-size: 1.2rem; font-weight: 700; color: white; margin-bottom: 1rem; }
+        .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--sky-blue); }
+        .footer-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.1); margin: 1.5rem 0; }
+        .footer-copy { font-size: 0.85rem; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .about-grid, .reg-wrapper, .venue-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .agenda-item { grid-template-columns: 100px 1fr; gap: 1rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex; flex-direction: column;
+                position: absolute; top: 70px; left: 0; right: 0;
+                background: rgba(10,22,40,0.98); padding: 1rem;
+                border-bottom: 1px solid rgba(66,165,245,0.15);
+            }
+            .mobile-toggle { display: block; }
+            .hero-info { flex-direction: column; align-items: center; gap: 0.8rem; }
+        }
+        @media (max-width: 600px) {
+            section { padding: 60px 1rem; }
+            .about-visual { grid-template-columns: 1fr; }
+            .about-card:nth-child(2), .about-card:nth-child(3) { transform: none; }
+            .reg-form-card { padding: 1.5rem; }
+            .speakers-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+    <div class="nav-container">
+        <a href="#" class="nav-logo">
+            <svg viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="17" stroke="#42a5f5" stroke-width="2"/>
+                <path d="M6 20 Q12 12 18 18 Q24 24 30 16" stroke="#42a5f5" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M6 24 Q12 16 18 22 Q24 28 30 20" stroke="#90caf9" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span data-zh="OLIC 2026" data-en="OLIC 2026">OLIC 2026</span>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="#about" data-zh="研討會介紹" data-en="About">研討會介紹</a>
+            <a href="#speakers" data-zh="講者陣容" data-en="Speakers">講者陣容</a>
+            <a href="#agenda" data-zh="議程" data-en="Agenda">議程</a>
+            <a href="#venue" data-zh="會議地點" data-en="Venue">會議地點</a>
+            <a href="#register" data-zh="立即報名" data-en="Register">立即報名</a>
+        </div>
+        <button class="lang-switch" id="langSwitch" onclick="toggleLang()">EN</button>
+        <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">&#9776;</button>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div class="hero-bg">
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="bubbles" id="bubbles"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge" data-zh="2026 年度盛會" data-en="Annual Event 2026">2026 年度盛會</div>
+        <h1 class="hero-title" data-zh="海洋素養國際研討會" data-en="Ocean Literacy International Conference">海洋素養國際研討會</h1>
+        <p class="hero-title-en" data-zh="Ocean Literacy International Conference" data-en="OLIC 2026">Ocean Literacy International Conference</p>
+        <div class="hero-info">
+            <div class="hero-info-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span data-zh="2026 年 10 月 3-5 日" data-en="October 3-5, 2026">2026 年 10 月 3-5 日</span>
+            </div>
+            <div class="hero-info-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span data-zh="澎湖生活博物館・馬公" data-en="Penghu Living Museum, Magong">澎湖生活博物館・馬公</span>
+            </div>
+            <div class="hero-info-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                <span data-zh="預計 120+ 與會者" data-en="120+ Expected Attendees">預計 120+ 與會者</span>
+            </div>
+        </div>
+        <div class="hero-buttons">
+            <a href="#register" class="btn-primary" data-zh="立即報名" data-en="Register Now">立即報名</a>
+            <a href="#agenda" class="btn-secondary" data-zh="查看議程" data-en="View Agenda">查看議程</a>
+        </div>
+    </div>
+    <div class="scroll-hint">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-tag" data-zh="關於研討會" data-en="ABOUT THE CONFERENCE">關於研討會</div>
+            <h2 class="section-title" data-zh="研討會介紹" data-en="Conference Introduction">研討會介紹</h2>
+            <p class="section-title-en" data-zh="Conference Introduction" data-en="">Conference Introduction</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="about-grid">
+            <div class="about-text">
+                <p data-zh="「2026 海洋素養國際研討會」匯聚來自世界各地的海洋教育學者、研究人員、政策制定者與教育工作者，共同探討如何提升全民海洋素養，建構永續海洋未來。" data-en="The 2026 Ocean Literacy International Conference brings together marine education scholars, researchers, policymakers, and educators from around the world to explore how to enhance ocean literacy for all and build a sustainable ocean future.">「2026 海洋素養國際研討會」匯聚來自世界各地的海洋教育學者、研究人員、政策制定者與教育工作者，共同探討如何提升全民海洋素養，建構永續海洋未來。</p>
+                <p data-zh="本屆研討會以「海洋素養與永續發展」為主軸，涵蓋海洋科學教育、公民參與、藍色經濟、海洋保育等多元議題，透過主題演講、論文發表、工作坊及實地考察等形式，促進國際學術交流與合作。" data-en="This year's conference centers on &quot;Ocean Literacy and Sustainable Development,&quot; covering diverse topics including marine science education, civic engagement, blue economy, and marine conservation through keynote speeches, paper presentations, workshops, and field trips.">本屆研討會以「海洋素養與永續發展」為主軸，涵蓋海洋科學教育、公民參與、藍色經濟、海洋保育等多元議題，透過主題演講、論文發表、工作坊及實地考察等形式，促進國際學術交流與合作。</p>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label" data-zh="國際講者" data-en="International Speakers">國際講者</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label" data-zh="參與國家" data-en="Participating Countries">參與國家</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label" data-zh="天精彩議程" data-en="Days of Sessions">天精彩議程</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label" data-zh="專題工作坊" data-en="Workshops">專題工作坊</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <div class="about-card">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="20"/><path d="M8 24 Q16 16 24 22 Q32 28 40 20"/><path d="M8 30 Q16 22 24 28 Q32 34 40 26"/></svg>
+                    <h4 data-zh="海洋科學教育" data-en="Marine Science Education">海洋科學教育</h4>
+                    <p data-zh="探索創新教學方法與課程設計" data-en="Exploring innovative teaching methods and curriculum design">探索創新教學方法與課程設計</p>
+                </div>
+                <div class="about-card">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 4v40M4 24h40"/><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="8"/></svg>
+                    <h4 data-zh="永續發展目標" data-en="SDGs & Ocean">永續發展目標</h4>
+                    <p data-zh="連結 SDG 14 海洋生態保育行動" data-en="Linking SDG 14 marine ecosystem conservation">連結 SDG 14 海洋生態保育行動</p>
+                </div>
+                <div class="about-card">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8h24v32H12z"/><path d="M18 16h12M18 22h12M18 28h8"/></svg>
+                    <h4 data-zh="政策與治理" data-en="Policy & Governance">政策與治理</h4>
+                    <p data-zh="海洋教育政策的國際比較與實踐" data-en="International comparison of marine education policies">海洋教育政策的國際比較與實踐</p>
+                </div>
+                <div class="about-card">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="20" r="8"/><circle cx="32" cy="20" r="8"/><path d="M8 40c0-6 4-10 8-10h16c4 0 8 4 8 10"/></svg>
+                    <h4 data-zh="公民參與" data-en="Civic Engagement">公民參與</h4>
+                    <p data-zh="推動社區與公眾的海洋意識" data-en="Promoting community and public ocean awareness">推動社區與公眾的海洋意識</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Speakers -->
+<section class="speakers" id="speakers">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-tag" data-zh="專家雲集" data-en="DISTINGUISHED SPEAKERS">專家雲集</div>
+            <h2 class="section-title" data-zh="講者陣容" data-en="Keynote Speakers">講者陣容</h2>
+            <p class="section-title-en" data-zh="Keynote Speakers" data-en="">Keynote Speakers</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="speakers-grid">
+            <div class="speaker-card">
+                <div class="speaker-avatar">C</div>
+                <div class="speaker-name">Dr. Craig Strang</div>
+                <div class="speaker-name-en">UC Berkeley</div>
+                <div class="speaker-role" data-zh="國際專家" data-en="International Expert">國際專家</div>
+                <div class="speaker-org" data-zh="美國加州大學柏克萊分校海洋素養教材權威" data-en="Ocean Literacy Curriculum Authority, UC Berkeley">美國加州大學柏克萊分校海洋素養教材權威</div>
+            </div>
+            <div class="speaker-card">
+                <div class="speaker-avatar">C</div>
+                <div class="speaker-name">Cassie Stymiest</div>
+                <div class="speaker-name-en">Educational Passages</div>
+                <div class="speaker-role" data-zh="國際專家" data-en="International Expert">國際專家</div>
+                <div class="speaker-org" data-zh="海洋行者 Educational Passages，執行長" data-en="CEO, Educational Passages">海洋行者 Educational Passages，執行長</div>
+            </div>
+            <div class="speaker-card">
+                <div class="speaker-avatar">T</div>
+                <div class="speaker-name">Tara Hicks Johnson</div>
+                <div class="speaker-name-en">UNH / NMEA</div>
+                <div class="speaker-role" data-zh="國際專家" data-en="International Expert">國際專家</div>
+                <div class="speaker-org" data-zh="新漢普夏大學海岸與海洋測繪中心資深資訊傳播專員、NMEA 前會長" data-en="Sr. Info Specialist, UNH Coastal & Ocean Mapping; Former NMEA President">新漢普夏大學海岸與海洋測繪中心資深資訊傳播專員、NMEA 前會長</div>
+            </div>
+            <div class="speaker-card">
+                <div class="speaker-avatar">D</div>
+                <div class="speaker-name">Diana Payne</div>
+                <div class="speaker-name-en">UConn / NMEA</div>
+                <div class="speaker-role" data-zh="國際專家" data-en="International Expert">國際專家</div>
+                <div class="speaker-org" data-zh="康乃狄克大學海洋事務研究所教育總監、NMEA 海洋素養委員會前主席" data-en="Education Director, UConn Marine Affairs; Former Chair, NMEA Ocean Literacy Committee">康乃狄克大學海洋事務研究所教育總監、NMEA 海洋素養委員會前主席</div>
+            </div>
+            <div class="speaker-card">
+                <div class="speaker-avatar">S</div>
+                <div class="speaker-name">Sean Russel</div>
+                <div class="speaker-name-en">EarthEcho International</div>
+                <div class="speaker-role" data-zh="國際專家" data-en="International Expert">國際專家</div>
+                <div class="speaker-org" data-zh="國際海洋回聲組織 (EarthEcho International) 青年發展總監、現任 NMEA 董事" data-en="Youth Development Director, EarthEcho International; NMEA Board Member">國際海洋回聲組織 (EarthEcho International) 青年發展總監、現任 NMEA 董事</div>
+            </div>
+            <div class="speaker-card">
+                <div class="speaker-avatar">J</div>
+                <div class="speaker-name">Joanna Philippoff</div>
+                <div class="speaker-name-en">UHM CRDG</div>
+                <div class="speaker-role" data-zh="國際專家" data-en="International Expert">國際專家</div>
+                <div class="speaker-org" data-zh="夏威夷大學馬諾阿分校 (UHM) 教育學院 CRDG 科學教育研究員" data-en="Science Education Researcher, CRDG, University of Hawai'i at Mānoa">夏威夷大學馬諾阿分校 (UHM) 教育學院 CRDG 科學教育研究員</div>
+            </div>
+            <div class="speaker-card">
+                <div class="speaker-avatar">M</div>
+                <div class="speaker-name">Prof. Mike Spranger</div>
+                <div class="speaker-name-en">University of Florida</div>
+                <div class="speaker-role" data-zh="國際專家" data-en="International Expert">國際專家</div>
+                <div class="speaker-org" data-zh="佛羅里達大學榮譽教授、超過 35 年 Sea Grant 計畫實務經驗" data-en="Professor Emeritus, University of Florida; 35+ yrs Sea Grant experience">佛羅里達大學榮譽教授、超過 35 年 Sea Grant 計畫實務經驗</div>
+            </div>
+            <div class="speaker-card">
+                <div class="speaker-avatar">T</div>
+                <div class="speaker-name">Dr. Timothy Shank</div>
+                <div class="speaker-name-en">WHOI</div>
+                <div class="speaker-role" data-zh="國際專家" data-en="International Expert">國際專家</div>
+                <div class="speaker-org" data-zh="美國伍茲霍爾海洋研究所 (WHOI)，麻薩諸塞州" data-en="Woods Hole Oceanographic Institution (WHOI), Massachusetts">美國伍茲霍爾海洋研究所 (WHOI)，麻薩諸塞州</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Agenda -->
+<section class="agenda" id="agenda">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-tag" data-zh="會議議程" data-en="CONFERENCE AGENDA">會議議程</div>
+            <h2 class="section-title" data-zh="議程安排" data-en="Program Schedule">議程安排</h2>
+            <p class="section-title-en" data-zh="Program Schedule" data-en="">Program Schedule</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="agenda-tabs">
+            <button class="agenda-tab active" onclick="switchDay(0)" data-zh="第一日 — 10/3（六）" data-en="Day 1 — Oct 3 (Sat)">第一日 — 10/3（六）</button>
+            <button class="agenda-tab" onclick="switchDay(1)" data-zh="第二日 — 10/4（日）" data-en="Day 2 — Oct 4 (Sun)">第二日 — 10/4（日）</button>
+            <button class="agenda-tab" onclick="switchDay(2)" data-zh="第三日 — 10/5（一）" data-en="Day 3 — Oct 5 (Mon)">第三日 — 10/5（一）</button>
+        </div>
+
+        <!-- Day 1 -->
+        <div class="agenda-day active" id="day0">
+            <div class="agenda-item">
+                <div class="agenda-time">13:00 - 14:00</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="報到" data-en="Registration">報到</h4>
+                    <div class="en" data-zh="Registration" data-en="">Registration</div>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-time">14:00 - 17:30</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="數位平台發布會" data-en="Digital Platform Launch">數位平台發布會</h4>
+                    <div class="en" data-zh="Digital Platform Launch" data-en="">Digital Platform Launch</div>
+                    <span class="speaker-tag" data-zh="澎湖生活博物館（暫定）" data-en="Penghu Living Museum (tentative)">澎湖生活博物館（暫定）</span>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-time">17:30 - 18:00</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="接駁至迎賓晚宴地點" data-en="Shuttle to Welcome Dinner Venue">接駁至迎賓晚宴地點</h4>
+                    <div class="en" data-zh="Shuttle to Welcome Dinner Venue" data-en="">Shuttle to Welcome Dinner Venue</div>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-time">18:00 - 20:30</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="迎賓晚宴" data-en="Welcome Dinner">迎賓晚宴</h4>
+                    <div class="en" data-zh="Welcome Dinner" data-en="">Welcome Dinner</div>
+                    <span class="speaker-tag">Buffet</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="agenda-day" id="day1">
+            <div class="agenda-item">
+                <div class="agenda-time">09:00 - 09:30</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="報到" data-en="Registration">報到</h4>
+                    <div class="en" data-zh="Registration" data-en="">Registration</div>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-time">09:30 - 09:50</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="開幕式" data-en="Opening Ceremony">開幕式</h4>
+                    <div class="en" data-zh="Opening Ceremony" data-en="">Opening Ceremony</div>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-time">09:50 - 10:20</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="專題演講" data-en="Keynote Speech">專題演講</h4>
+                    <div class="en" data-zh="Keynote Speech" data-en="">Keynote Speech</div>
+                    <span class="speaker-tag" data-zh="國外學者 2 位" data-en="2 International Scholars">國外學者 2 位</span>
+                </div>
+            </div>
+            <div class="agenda-break">☕ <span data-zh="中場休息 10:20 - 10:30" data-en="Break 10:20 - 10:30">中場休息 10:20 - 10:30</span></div>
+            <div class="agenda-item">
+                <div class="agenda-time">10:30 - 11:45</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="第一場次" data-en="Session 1">第一場次</h4>
+                    <div class="en" data-zh="Session 1" data-en="">Session 1</div>
+                    <span class="speaker-tag" data-zh="國外學者 4 位 + 院內 1 位" data-en="4 International + 1 Institutional Scholar">國外學者 4 位 + 院內 1 位</span>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-time">11:45 - 12:00</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="綜合座談" data-en="Panel Discussion">綜合座談</h4>
+                    <div class="en" data-zh="Panel Discussion" data-en="">Panel Discussion</div>
+                </div>
+            </div>
+            <div class="agenda-break">🍽️ <span data-zh="午餐 12:00 - 13:30" data-en="Lunch 12:00 - 13:30">午餐 12:00 - 13:30</span></div>
+            <div class="agenda-item">
+                <div class="agenda-time">13:30 - 14:30</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="第二場次" data-en="Session 2">第二場次</h4>
+                    <div class="en" data-zh="Session 2" data-en="">Session 2</div>
+                    <span class="speaker-tag" data-zh="國外學者 2 位 + 國內學者 1 位 + 院內 1 位" data-en="2 International + 1 Domestic + 1 Institutional Scholar">國外學者 2 位 + 國內學者 1 位 + 院內 1 位</span>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-time">14:30 - 14:50</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="綜合座談" data-en="Panel Discussion">綜合座談</h4>
+                    <div class="en" data-zh="Panel Discussion" data-en="">Panel Discussion</div>
+                </div>
+            </div>
+            <div class="agenda-break">☕ <span data-zh="茶敘 14:50 - 15:10" data-en="Tea Break 14:50 - 15:10">茶敘 14:50 - 15:10</span></div>
+            <div class="agenda-item">
+                <div class="agenda-time">15:10 - 16:10</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="第三場次" data-en="Session 3">第三場次</h4>
+                    <div class="en" data-zh="Session 3" data-en="">Session 3</div>
+                    <span class="speaker-tag" data-zh="國外學者 2 位 + 國內學者 1 位 + 院內 1 位" data-en="2 International + 1 Domestic + 1 Institutional Scholar">國外學者 2 位 + 國內學者 1 位 + 院內 1 位</span>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-time">16:10 - 16:30</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="綜合座談" data-en="Panel Discussion">綜合座談</h4>
+                    <div class="en" data-zh="Panel Discussion" data-en="">Panel Discussion</div>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-time">16:30 - 17:30</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="諾大師得獎隊伍分享" data-en="Award-Winning Team Presentations">諾大師得獎隊伍分享</h4>
+                    <div class="en" data-zh="Award-Winning Team Presentations" data-en="">Award-Winning Team Presentations</div>
+                    <span class="speaker-tag" data-zh="共 2 隊，每隊分享 30 分鐘" data-en="2 Teams, 30 min each">共 2 隊，每隊分享 30 分鐘</span>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-time">17:30 - 17:40</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="閉幕式" data-en="Closing Ceremony">閉幕式</h4>
+                    <div class="en" data-zh="Closing Ceremony" data-en="">Closing Ceremony</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="agenda-day" id="day2">
+            <div class="agenda-item">
+                <div class="agenda-time">08:30 - 09:00</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="集合" data-en="Assembly">集合</h4>
+                    <div class="en" data-zh="Assembly" data-en="">Assembly</div>
+                </div>
+            </div>
+            <div class="agenda-item">
+                <div class="agenda-time">09:00 - 12:00</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="澎湖海洋導覽" data-en="Penghu Marine Field Trip">澎湖海洋導覽</h4>
+                    <div class="en" data-zh="Penghu Marine Field Trip" data-en="">Penghu Marine Field Trip</div>
+                    <span class="speaker-tag" data-zh="研討會參與人員" data-en="Conference Participants">研討會參與人員</span>
+                    <p style="margin-top:8px;font-size:0.88rem;color:var(--text-mid);line-height:1.6" data-zh="規劃景點依實際狀況擇一或擇二辦理：<br>1. 奎壁山慶高分海　2. 隘門沙灘　3. 山水沙灘<br>4. 風櫃洞　5. 波浪海堤" data-en="Planned sites (1-2 selected based on conditions):<br>1. Kuibishan Geopark　2. Aimen Beach　3. Shanshui Beach<br>4. Fenggui Cave　5. Wave Seawall">規劃景點依實際狀況擇一或擇二辦理：<br>1. 奎壁山慶高分海　2. 隘門沙灘　3. 山水沙灘<br>4. 風櫃洞　5. 波浪海堤</p>
+                </div>
+            </div>
+            <div class="agenda-break">🍽️ <span data-zh="午餐及準備搭機回臺 12:00" data-en="Lunch & Prepare for Departure 12:00">午餐及準備搭機回臺 12:00</span></div>
+            <div class="agenda-item">
+                <div class="agenda-time">12:00 -</div>
+                <div class="agenda-detail">
+                    <h4 data-zh="午餐及準備搭機回臺" data-en="Lunch & Departure">午餐及準備搭機回臺</h4>
+                    <div class="en" data-zh="Lunch & Departure" data-en="">Lunch & Departure</div>
+                    <span class="speaker-tag" data-zh="預計：馬公→台北 15:20 ｜ 馬公→高雄 15:10" data-en="Est: Magong→Taipei 15:20 | Magong→Kaohsiung 15:10">預計：馬公→台北 15:20 ｜ 馬公→高雄 15:10</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Venue -->
+<section class="venue" id="venue">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-tag" data-zh="會議地點" data-en="VENUE">會議地點</div>
+            <h2 class="section-title" data-zh="交通資訊" data-en="Venue & Transportation">交通資訊</h2>
+            <p class="section-title-en" data-zh="Venue & Transportation" data-en="">Venue & Transportation</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="venue-grid">
+            <div class="venue-map">
+                <div class="venue-map-content">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 4C16 4 10 10 10 18c0 10 14 26 14 26s14-16 14-26c0-8-6-14-14-14z"/><circle cx="24" cy="18" r="5"/></svg>
+                    <div data-zh="澎湖生活博物館" data-en="Penghu Living Museum">澎湖生活博物館</div>
+                    <div style="font-size:0.9rem;opacity:0.7;margin-top:4px" data-zh="澎湖縣馬公市新生路 327 號" data-en="No. 327, Xinsheng Rd., Magong City, Penghu">澎湖縣馬公市新生路 327 號</div>
+                </div>
+            </div>
+            <div class="venue-info">
+                <h3 data-zh="澎湖生活博物館" data-en="Penghu Living Museum">澎湖生活博物館</h3>
+                <div class="venue-detail">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <div>
+                        <strong data-zh="地址" data-en="Address">地址</strong><br>
+                        <span data-zh="880 澎湖縣馬公市新生路 327 號" data-en="No. 327, Xinsheng Rd., Magong City, Penghu County 880">880 澎湖縣馬公市新生路 327 號</span>
+                    </div>
+                </div>
+                <div class="venue-detail">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 6l10 7 10-7"/></svg>
+                    <div>
+                        <strong data-zh="聯絡信箱" data-en="Contact Email">聯絡信箱</strong><br>
+                        <span>OLIC2026@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Registration -->
+<section class="registration" id="register">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-tag" data-zh="線上報名" data-en="REGISTRATION">線上報名</div>
+            <h2 class="section-title" data-zh="立即報名" data-en="Register Now">立即報名</h2>
+            <p class="section-title-en" data-zh="Register Now" data-en="">Register Now</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="reg-wrapper">
+            <div class="reg-info">
+                <h3 data-zh="報名資訊" data-en="Registration Information">報名資訊</h3>
+                <p data-zh="歡迎所有對海洋教育與海洋素養有興趣的學者、教育工作者、學生及社會大眾報名參加。名額有限，請儘早完成報名。" data-en="We welcome all scholars, educators, students, and the general public interested in marine education and ocean literacy. Spaces are limited — please register early.">歡迎所有對海洋教育與海洋素養有興趣的學者、教育工作者、學生及社會大眾報名參加。名額有限，請儘早完成報名。</p>
+                <ul class="reg-features">
+                    <li>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                        <span data-zh="報名截止日期：2026 年 9 月 15 日" data-en="Registration Deadline: September 15, 2026">報名截止日期：2026 年 9 月 15 日</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                        <span data-zh="含研討會資料、茶點及午餐" data-en="Includes materials, refreshments & lunch">含研討會資料、茶點及午餐</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+                        <span data-zh="完成出席可獲研習時數證明" data-en="Certificate of attendance provided">完成出席可獲研習時數證明</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="reg-form-card">
+                <form id="regForm" onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-zh="姓名 *" data-en="Name *">姓名 * <span data-zh="" data-en="">&nbsp;</span></label>
+                            <input type="text" id="fname" required placeholder="王小明" data-placeholder-zh="王小明" data-placeholder-en="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label data-zh="電子信箱 *" data-en="Email *">電子信箱 * <span data-zh="" data-en="">&nbsp;</span></label>
+                            <input type="email" id="femail" required placeholder="example@mail.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-zh="服務單位 *" data-en="Affiliation *">服務單位 * <span data-zh="" data-en="">&nbsp;</span></label>
+                            <input type="text" id="forg" required placeholder="國立臺灣海洋大學" data-placeholder-zh="國立臺灣海洋大學" data-placeholder-en="Your organization">
+                        </div>
+                        <div class="form-group">
+                            <label data-zh="職稱" data-en="Job Title">職稱 <span data-zh="(選填)" data-en="(Optional)">(選填)</span></label>
+                            <input type="text" id="ftitle" placeholder="教授 / 研究員" data-placeholder-zh="教授 / 研究員" data-placeholder-en="Professor / Researcher">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-zh="身份類別 *" data-en="Category *">身份類別 *</label>
+                        <select id="fcategory" required>
+                            <option value="" data-zh="請選擇" data-en="Please select" disabled selected>請選擇</option>
+                            <option value="professor" data-zh="大專院校教師" data-en="University Faculty">大專院校教師</option>
+                            <option value="researcher" data-zh="研究人員" data-en="Researcher">研究人員</option>
+                            <option value="k12" data-zh="中小學教師" data-en="K-12 Teacher">中小學教師</option>
+                            <option value="student" data-zh="學生" data-en="Student">學生</option>
+                            <option value="government" data-zh="政府機關人員" data-en="Government Official">政府機關人員</option>
+                            <option value="ngo" data-zh="NGO / NPO" data-en="NGO / NPO">NGO / NPO</option>
+                            <option value="other" data-zh="其他" data-en="Other">其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-zh="參加場次 *" data-en="Attendance *">參加場次 *</label>
+                        <select id="fattend" required>
+                            <option value="" data-zh="請選擇" data-en="Please select" disabled selected>請選擇</option>
+                            <option value="all" data-zh="三天全程參加（10/3-10/5）" data-en="All 3 Days (Oct 3-5)">三天全程參加（10/3-10/5）</option>
+                            <option value="day1-2" data-zh="第一、二日（10/3-10/4）" data-en="Day 1-2 (Oct 3-4)">第一、二日（10/3-10/4）</option>
+                            <option value="day1" data-zh="僅第一日（10/3）" data-en="Day 1 Only (Oct 3)">僅第一日（10/3）</option>
+                            <option value="day2" data-zh="僅第二日（10/4）" data-en="Day 2 Only (Oct 4)">僅第二日（10/4）</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-zh="備註" data-en="Remarks">備註 <span data-zh="(選填)" data-en="(Optional)">(選填)</span></label>
+                        <textarea id="fnote" rows="3" placeholder="如有特殊需求請在此說明" data-placeholder-zh="如有特殊需求請在此說明" data-placeholder-en="Any special requirements"></textarea>
+                    </div>
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="fagree" required>
+                        <label for="fagree" data-zh="我已閱讀並同意個人資料蒐集與使用聲明" data-en="I have read and agree to the privacy policy">我已閱讀並同意個人資料蒐集與使用聲明</label>
+                    </div>
+                    <button type="submit" class="btn-submit" data-zh="送出報名" data-en="Submit Registration">送出報名</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+    <div class="modal">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="28"/><path d="M20 32l8 8 16-16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 data-zh="報名成功！" data-en="Registration Successful!">報名成功！</h3>
+        <p data-zh="感謝您的報名，我們將寄送確認信至您的電子信箱。" data-en="Thank you for registering. A confirmation email will be sent to your inbox.">感謝您的報名，我們將寄送確認信至您的電子信箱。</p>
+        <button onclick="closeModal()" data-zh="確認" data-en="OK">確認</button>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-logo" data-zh="2026 海洋素養國際研討會" data-en="2026 Ocean Literacy International Conference">2026 海洋素養國際研討會</div>
+        <div class="footer-links">
+            <a href="#about" data-zh="研討會介紹" data-en="About">研討會介紹</a>
+            <a href="#speakers" data-zh="講者陣容" data-en="Speakers">講者陣容</a>
+            <a href="#agenda" data-zh="議程" data-en="Agenda">議程</a>
+            <a href="#venue" data-zh="地點" data-en="Venue">地點</a>
+            <a href="#register" data-zh="報名" data-en="Register">報名</a>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-copy" data-zh="© 2026 海洋素養國際研討會 OLIC. All rights reserved." data-en="© 2026 Ocean Literacy International Conference. All rights reserved.">© 2026 海洋素養國際研討會 OLIC. All rights reserved.</div>
+    </div>
+</footer>
+
+<script>
+    // ===== BUBBLES =====
+    const bubblesEl = document.getElementById('bubbles');
+    for (let i = 0; i < 20; i++) {
+        const b = document.createElement('div');
+        b.className = 'bubble';
+        const size = Math.random() * 60 + 10;
+        b.style.width = size + 'px';
+        b.style.height = size + 'px';
+        b.style.left = Math.random() * 100 + '%';
+        b.style.animationDuration = (Math.random() * 15 + 10) + 's';
+        b.style.animationDelay = (Math.random() * 10) + 's';
+        bubblesEl.appendChild(b);
+    }
+
+    // ===== NAV SCROLL =====
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ===== AGENDA TABS =====
+    function switchDay(idx) {
+        document.querySelectorAll('.agenda-day').forEach((d, i) => d.classList.toggle('active', i === idx));
+        document.querySelectorAll('.agenda-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+    }
+
+    // ===== FORM =====
+    function handleSubmit(e) {
+        e.preventDefault();
+        const data = {
+            name: document.getElementById('fname').value,
+            email: document.getElementById('femail').value,
+            org: document.getElementById('forg').value,
+            title: document.getElementById('ftitle').value,
+            category: document.getElementById('fcategory').value,
+            attend: document.getElementById('fattend').value,
+            note: document.getElementById('fnote').value,
+        };
+        console.log('Registration data:', data);
+        document.getElementById('successModal').classList.add('show');
+        e.target.reset();
+    }
+
+    function closeModal() {
+        document.getElementById('successModal').classList.remove('show');
+    }
+
+    // ===== LANGUAGE TOGGLE =====
+    let currentLang = 'zh';
+
+    function toggleLang() {
+        currentLang = currentLang === 'zh' ? 'en' : 'zh';
+        document.getElementById('langSwitch').textContent = currentLang === 'zh' ? 'EN' : '中文';
+        document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
+
+        // Update all text elements
+        document.querySelectorAll('[data-zh][data-en]').forEach(el => {
+            const text = el.getAttribute('data-' + currentLang);
+            if (text !== undefined && text !== '') {
+                el.textContent = text;
+            } else if (currentLang === 'en' && el.getAttribute('data-en') === '') {
+                el.style.display = 'none';
+            }
+        });
+
+        // Show/hide subtitle lines for English mode
+        document.querySelectorAll('.section-title-en, .hero-title-en, .en').forEach(el => {
+            if (currentLang === 'en') {
+                el.style.display = 'none';
+            } else {
+                el.style.display = '';
+            }
+        });
+
+        // Update placeholders
+        document.querySelectorAll('[data-placeholder-' + currentLang + ']').forEach(el => {
+            el.placeholder = el.getAttribute('data-placeholder-' + currentLang);
+        });
+
+        // Update select options
+        document.querySelectorAll('select option[data-' + currentLang + ']').forEach(opt => {
+            const text = opt.getAttribute('data-' + currentLang);
+            if (text) opt.textContent = text;
+        });
+    }
+
+    // Close mobile nav on link click
+    document.querySelectorAll('.nav-links a').forEach(a => {
+        a.addEventListener('click', () => {
+            document.getElementById('navLinks').classList.remove('open');
+        });
+    });
+</script>
+
+</body>
+</html>
